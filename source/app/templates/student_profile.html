@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Student Profile - University Records System{% endblock %}
+{% block content %}
+<h1>Student Profile: {{ profile.student_code }}</h1>
+<dl>
+  <dt>Full Name</dt>
+  <dd>{{ profile.full_name }}</dd>
+  <dt>Academic Status</dt>
+  <dd><span class="badge">{{ profile.academic_status }}</span></dd>
+  <dt>Contact Email</dt>
+  <dd>{{ profile.contact_email }}</dd>
+  <dt>Contact Phone</dt>
+  <dd>{{ profile.contact_phone or "N/A" }}</dd>
+  <dt>Contact Address</dt>
+  <dd>{{ profile.contact_address or "N/A" }}</dd>
+</dl>
+<p><a href="/dashboard">Back to Dashboard</a></p>
+{% endblock %}

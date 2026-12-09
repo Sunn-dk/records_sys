@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Error {{ status_code }} - University Records System{% endblock %}
+{% block content %}
+<h1>Request Error ({{ status_code }})</h1>
+<div class="alert-error" role="alert">{{ message }}</div>
+<p><a href="/login">Return to Sign In</a></p>
+{% endblock %}

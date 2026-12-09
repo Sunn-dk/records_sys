@@ -1,0 +1,36 @@
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# Python virtualenvs and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Node dependencies (if any)
+node_modules/
+
+# Database data, dumps, and logs
+pgdata/
+*.sql.bak
+*.dump
+*.bak
+*.log
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Assignment prompt, drafts, and personal submission materials (keep local only)
+*.pdf
+docs/
+contribution/
+demo-video-link.txt
+evidence/SCREENSHOT_GUIDE.md

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - University Records System{% endblock %}
+{% block content %}
+<h1>Welcome, {{ user.username }}</h1>
+<p>
+  Active Roles:
+  {% for role in user.roles %}
+    <span class="badge">{{ role }}</span>
+  {% endfor %}
+</p>
+
+{% if error %}
+<div class="alert-error" role="alert">{{ error }}</div>
+{% endif %}
+{% if message %}
+<div class="alert-success" role="status">{{ message }}</div>
+{% endif %}
+
+<form method="post" action="/logout">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+  <button type="submit" class="secondary">Sign Out</button>
+</form>
+
+<hr />
+
+<h2>Change Password</h2>
+<p>Minimum 12 characters. Avoid common words or your username.</p>
+<form method="post" action="/change-password">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+  <div class="field">
+    <label for="current_password">Current Password</label>
+    <input id="current_password" name="current_password" type="password" autocomplete="current-password" required />
+  </div>
+  <div class="field">
+    <label for="new_password">New Password</label>
+    <input id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="12" required />
+  </div>
+  <button type="submit">Update Password</button>
+</form>
+{% endblock %}

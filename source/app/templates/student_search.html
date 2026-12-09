@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Student Search - University Records System{% endblock %}
+{% block content %}
+<h1>Student Directory Search</h1>
+<form method="get" action="/students">
+  <div class="field">
+    <label for="q">Search by code, name, or email</label>
+    <input id="q" name="q" type="text" value="{{ query }}" />
+  </div>
+  <button type="submit">Search</button>
+</form>
+
+{% if query %}
+<p>Showing results for: <strong>{{ query }}</strong></p>
+{% endif %}
+
+{% if students %}
+<ul>
+  {% for s in students %}
+  <li>
+    <a href="/students/{{ s.id }}">{{ s.student_code }} - {{ s.full_name }}</a>
+    ({{ s.academic_status }}) - {{ s.contact_email }}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No matching student records found.</p>
+{% endif %}
+{% endblock %}
